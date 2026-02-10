@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body{
+  margin:0;
+  height:100vh;
+  background:#f6b7c8;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+/* COMMON */
+.hidden{display:none;}
+.center{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  text-align:center;
+}
+
+/* PASSWORD SCREEN */
+#passwordScreen input{
+  padding:12px;
+  font-size:18px;
+  border-radius:8px;
+  border:none;
+  outline:none;
+}
+#passwordScreen button{
+  margin-top:12px;
+  padding:10px 25px;
+  font-size:16px;
+  border:none;
+  border-radius:25px;
+  background:#ff5c8d;
+  color:white;
+  cursor:pointer;
+}
+
+/* BOX */
+#box{
+  width:140px;
+  height:140px;
+  background:#ff3b3b;
+  border-radius:20px;
+  cursor:pointer;
+  animation:float 2s infinite ease-in-out;
+}
+@keyframes float{
+  0%{transform:translateY(0)}
+  50%{transform:translateY(-15px)}
+  100%{transform:translateY(0)}
+}
+
+/* YES NO */
+#choice button{
+  padding:10px 20px;
+  margin:10px;
+  border:none;
+  border-radius:20px;
+  cursor:pointer;
+}
+
+/* PIC */
+#pic{
+  width:220px;
+  animation:scaleIn 1.5s forwards;
+}
+@keyframes scaleIn{
+  from{transform:scale(0);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+/* HAPPY BIRTHDAY */
+#birthday{
+  font-size:60px;
+  font-weight:800;
+  background:linear-gradient(90deg,#ff0080,#ffcc00,#00c6ff);
+  -webkit-background-clip:text;
+  color:transparent;
+  animation:pop 2s forwards;
+}
+@keyframes pop{
+  from{transform:scale(0);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+/* ENVELOPE */
+#envelope{
+  width:200px;
+  height:130px;
+  background:#fff;
+  border-radius:10px;
+  position:relative;
+  animation:grow 2s forwards;
+}
+@keyframes grow{
+  from{transform:scale(0)}
+  to{transform:scale(1)}
+}
+#heart{
+  position:absolute;
+  top:45%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  font-size:40px;
+  color:red;
+}
+#flap{
+  position:absolute;
+  top:-65px;
+  left:0;
+  width:100%;
+  height:65px;
+  background:#fff;
+  clip-path:polygon(0 100%,50% 0,100% 100%);
+  animation:openFlap 2s forwards;
+  animation-delay:2s;
+}
+@keyframes openFlap{
+  to{transform:rotateX(180deg)}
+}
+
+/* LETTER */
+#letter{
+  width:80%;
+  height:220px;
+  background:white;
+  border-radius:20px;
+  padding:25px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  animation:slideUp 2s forwards;
+  animation-delay:4s;
+  opacity:0;
+  position:relative;
+}
+@keyframes slideUp{
+  to{transform:translateY(-120px);opacity:1}
+}
+
+/* WATERMARK */
+#letter::before{
+  content:"pichi pichi pichi pichi pichi pichi pichi pichi";
+  position:absolute;
+  inset:0;
+  font-size:22px;
+  color:black;
+  opacity:0.05;
+  word-break:break-word;
+}
+
+/* TEXT */
+#loveText{
+  font-size:28px;
+  font-weight:800;
+  color:#ff3b3b;
+}
+
+/* IMAGE */
+#finalImage{
+  width:180px;
+  border-radius:15px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD -->
+<div id="passwordScreen" class="center">
+  <h2>Enter Password 🔒</h2>
+  <input id="pass" type="password" placeholder="Password"><br>
+  <button onclick="checkPass()">Unlock</button>
+</div>
+
+<!-- BOX -->
+<div id="boxScreen" class="center hidden">
+  <div id="box"></div>
+</div>
+
+<!-- YES NO -->
+<div id="choice" class="center hidden">
+  <p>Do you want to open?</p>
+  <button onclick="openBox()">YES</button>
+  <button onclick="alert('cheyyochu gaa 🤌🤌')">NO</button>
+</div>
+
+<!-- PIC -->
+<div id="picScreen" class="center hidden">
+  <img id="pic" src="pic.jpeg"><br>
+  <h2>This is for you ❤️</h2>
+</div>
+
+<!-- BIRTHDAY -->
+<div id="birthdayScreen" class="center hidden">
+  <div id="birthday">HAPPY BIRTHDAY 🎉</div>
+</div>
+
+<!-- ENVELOPE -->
+<div id="envelopeScreen" class="center hidden">
+  <div id="envelope">
+    <div id="flap"></div>
+    <div id="heart">❤️</div>
+  </div>
+</div>
+
+<!-- LETTER -->
+<div id="letterScreen" class="center hidden">
+  <div id="letter">
+    <div id="loveText">LOVE YOU<br>IN EVERY<br>UNIVERSE</div>
+    <img id="finalImage" src="photo.jpeg">
+  </div>
+</div>
+
+<script>
+function checkPass(){
+  if(document.getElementById("pass").value==="11022007"){
+    passwordScreen.classList.add("hidden");
+    boxScreen.classList.remove("hidden");
+  }else{
+    alert("Wrong password 😛");
+  }
+}
+
+box.onclick=()=>{
+  boxScreen.classList.add("hidden");
+  choice.classList.remove("hidden");
+}
+
+function openBox(){
+  choice.classList.add("hidden");
+  picScreen.classList.remove("hidden");
+
+  setTimeout(()=>{
+    picScreen.classList.add("hidden");
+    birthdayScreen.classList.remove("hidden");
+  },3000);
+
+  setTimeout(()=>{
+    birthdayScreen.classList.add("hidden");
+    envelopeScreen.classList.remove("hidden");
+  },6000);
+
+  setTimeout(()=>{
+    envelopeScreen.classList.add("hidden");
+    letterScreen.classList.remove("hidden");
+  },10000);
+}
+</script>
+
+</body>
+</html>
